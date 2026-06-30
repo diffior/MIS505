@@ -1,0 +1,48 @@
+{
+  "dataset_name": "WDI_SouthAfrica",
+  "description": "Annual primary education enrollment and GDP per capita for South Africa, 2001-2020. Built by joining the UN/World Bank primary enrollment indicator (SE.PRM.ENRL) with the World Bank World Development Indicators GDP per capita indicator (NY.GDP.PCAP.CD) on the year column.",
+  "country": "South Africa",
+  "time_range": "2001-2020",
+  "row_count": 20,
+  "sources": [
+    {
+      "name": "Primary education, pupils (SE.PRM.ENRL)",
+      "publisher": "UNESCO Institute for Statistics, via the World Bank",
+      "file": "API_SE.PRM.ENRL_DS2_en_csv_v2_4538564.csv"
+    },
+    {
+      "name": "GDP per capita (current US$) (NY.GDP.PCAP.CD)",
+      "publisher": "World Bank World Development Indicators",
+      "file": "WDIData.csv"
+    }
+  ],
+  "columns": [
+    {
+      "name": "",
+      "data_type": "integer",
+      "description": "Row index from the original DataFrame export. Acts as a zero-based row identifier; not analytically meaningful."
+    },
+    {
+      "name": "Year",
+      "data_type": "integer",
+      "description": "Calendar year of the observation. Range: 2001 through 2020 inclusive."
+    },
+    {
+      "name": "Primary Enrollment",
+      "data_type": "integer (nullable)",
+      "description": "Total number of pupils enrolled in primary education in South Africa for the given year. Sourced from World Bank indicator SE.PRM.ENRL. The 2020 value is null because the source dataset has not yet been published for that year."
+    },
+    {
+      "name": "GDP",
+      "data_type": "float",
+      "description": "Gross Domestic Product per capita in current US dollars for the given year. Sourced from World Bank indicator NY.GDP.PCAP.CD. Rounded to 2 decimal places."
+    }
+  ],
+  "wrangling_notes": [
+    "Both source files were originally in wide format (one column per year) and required transposition to a long, year-per-row layout.",
+    "The primary enrollment CSV contains four header rows of metadata before the actual column headers, which were skipped on load.",
+    "Datasets were joined on the Year column using a left join with enrollment as the left table.",
+    "GDP values were rounded to 2 decimal places; original source values carry many more significant digits than are analytically meaningful.",
+    "Primary Enrollment is stored as a nullable integer (pandas Int64) so the 2020 missing value remains representable as NaN rather than being coerced to a float."
+  ]
+}
